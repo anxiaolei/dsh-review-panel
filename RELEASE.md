@@ -1,49 +1,63 @@
 # 发布指南（dsh-review-panel）
 
-## 0. 替换占位值
-
-全局把 `YOUR_GITHUB_USER` 替换为你的 GitHub 用户名，涉及：`package.json`（author / repository / homepage / bugs）、`LICENSE`、`community-entry.json`。
-
-> 包名保持 `dsh-review-panel` 不变：本机 profile 以 `file:` 方式挂载源码目录，改包名会破坏挂载。
-
-## 1. 本地验证
+## 0. 本地验证
 
 ```sh
-npm run check        # 四个 JS 文件语法检查
-node -e "JSON.parse(require('fs').readFileSync('config.example.json'))"  # 模板 JSON 合法
-npm pack --dry-run   # 查看将要发布的文件
+pnpm run check        # 语法检查
+pnpm pack --dry-run   # 确认发布清单
 ```
 
-确认 `config.json`（含本机路径）**不在**发布清单里——它已加入 `.gitignore`，发布用 `config.example.json`。
+`config.json`（含本机路径）已被 `.gitignore` 忽略且**不在** `files` 清单里；发布用 `config.example.json`。
 
-## 2. 建公开仓库并推送
+## 1. 首次发布（仅一次，手动）
+
+npm 上还没有该包时必须先手动发一版建立包，之后才能绑定 Trusted Publisher：
 
 ```sh
-git init && git add . && git commit -m "feat: multi-source work board with AI distillation"
-git remote add origin https://github.com/<user>/dsh-review-panel.git
-git push -u origin main
+npm login                       # 需 npm 账号已开 2FA（Security key / 恢复码）
+npm publish --access public     # 在仓库根目录执行
 ```
 
-## 3. 发布 npm
+registry 约 1 分钟传播延迟；随后 `curl https://registry.npmjs.org/dsh-review-panel` 应返回 manifest。
+
+## 2. 绑定 Trusted Publishing（OIDC，仅一次）
+
+1. npm 账号开 2FA：`/settings/<user>/tfa`（Security key，指纹/人脸/设备 PIN 均可）。
+2. 打开 `https://www.npmjs.com/package/dsh-review-panel/access` → **Add Trusted Publisher connection for GitHub Actions** →
+   owner `anxiaolei`、repo `dsh-review-panel`、workflow filename `publish.yml` → 勾 **Allow npm publish**。
+3. 初始状态是 **Pending validation**：用 OIDC 真发一次版后变 **Valid**。
+
+仓库里不需要任何 token / secret。
+
+## 3. 以后发版（两步）
 
 ```sh
-npm login
-npm publish --access public
+# 1) 改 package.json 的 version 并推送
+git add package.json && git commit -m 'chore: release vX.Y.Z' && git push origin main
+
+# 2) 打标签触发 CI 自动发布
+git tag vX.Y.Z && git push origin vX.Y.Z
 ```
 
-## 4. 提交插件市场清单 PR
+`.github/workflows/publish.yml` 会在标签与 `package.json` 版本不一致时直接失败，防止误发。
 
-在 https://github.com/awesome-dsh-plugin/awesome-dsh-plugin 提 PR，**新增一个文件**：`data/plugins/anxiaolei__dsh-review-panel.yml`（文件名必须与仓库 slug 一致）。内容见本仓库的 `market-submission.yml`，直接复制即可。不要手改 README（由脚本生成）。
+## 4. 插件市场清单 PR
 
-提交前确认：仓库已创建满 1 天、`package.json` 含 `dsh.bundle` 与根目录 `cordis.patch.yml`（本仓库都已满足），并给仓库加上 `dsh-plugin` topic。
+在 https://github.com/awesome-dsh-plugin/awesome-dsh-plugin 提 PR，**新增文件** `data/plugins/anxiaolei__dsh-review-panel.yml`（文件名须与仓库 slug 一致），
+内容见本仓库 `market-submission.yml`。不要手改 README（由脚本生成）。
 
-类别可用值之一：`tools`（本插件用这个）。合并后站点与 dsh-market 通常一天内自动同步，之后可在 DSH 插件市场搜「dsh-review-panel」安装。
+提交前确认：仓库满 1 天、`package.json` 含 `dsh.bundle` 且根目录有 `cordis.patch.yml`、仓库已加 `dsh-plugin` topic。类别用 `tools`。
+
+条目带上 npm 字段后，他人安装走 npm 镜像，更新按钮才显示「更新 vX.Y.Z」。
 
 ## 5. 验证
 
-在 DSH GUI 插件市场搜索「工作看板」或用包名安装；确认左侧栏入口、多来源卡片、设置面板与蒸馏记录。
+1. `GET /repos/anxiaolei/dsh-review-panel/actions/workflows` 确认 `Publish to npm` 为 `active`。
+2. 推标签后轮询 `GET /actions/runs` 至 `conclusion:success`，检查 job 里 `Publish to npm` 成功。
+3. 查 `https://registry.npmjs.org/dsh-review-panel` 的 `dist-tags.latest` 出现新版本。
+4. 在 DSH 插件市场搜「工作看板」，确认左侧栏入口、多来源卡片、设置面板与蒸馏记录。
 
 ## 注意
 
 - 不要给 dshmarket 本体提插件 PR（清单来自策展仓库）。
-- 发布前把 `README.md` / `README.en.md` 里的 `<user>` 之类占位替换掉；本文本身不含真实路径。
+- OIDC 发布约 1–2 分钟传播延迟，比 token 方案慢。
