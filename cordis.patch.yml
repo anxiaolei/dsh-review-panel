@@ -1,0 +1,4 @@
+# 左侧栏「工作看板」面板：host 半区读本机会话日志，client 半区注册全局面板。
+- insert:
+    - id: dsh-review-panel
+      name: 'dsh-review-panel'

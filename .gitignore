@@ -1,0 +1,9 @@
+# local runtime config (copy from config.example.json)
+config.json
+
+# node
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

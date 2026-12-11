@@ -1,0 +1,62 @@
+{
+  "sources": [
+    {
+      "id": "dsh",
+      "type": "dsh",
+      "enabled": true,
+      "label": "DSH",
+      "roots": [
+        "C:\\Users\\you\\.dsh"
+      ]
+    },
+    {
+      "id": "workbuddy",
+      "type": "workbuddy",
+      "enabled": true,
+      "label": "WorkBuddy",
+      "roots": [
+        "C:\\Users\\you\\WorkBuddy"
+      ],
+      "includeDaily": true,
+      "includeSessionMemory": true
+    },
+    {
+      "id": "codex",
+      "type": "codex",
+      "enabled": true,
+      "label": "Codex (ChatGPT)",
+      "roots": [
+        "C:\\Users\\you\\.codex\\sessions"
+      ]
+    },
+    {
+      "id": "claude",
+      "type": "claude",
+      "enabled": true,
+      "label": "Claude Code",
+      "roots": [
+        "C:\\Users\\you\\AppData\\Local\\Claude-3p\\local-agent-mode-sessions\\<account>\\<workspace>"
+      ]
+    },
+    {
+      "id": "cursor",
+      "type": "cursor",
+      "enabled": true,
+      "label": "Cursor",
+      "roots": [
+        "C:\\Users\\you\\.cursor\\projects"
+      ]
+    }
+  ],
+  "distill": {
+    "enabled": true,
+    "hour": 22,
+    "minute": 0,
+    "provider": "your-provider",
+    "model": "your-model",
+    "reasoningEffort": "high",
+    "outputDir": "D:\\AI-Review",
+    "maxCharsPerDay": 24000,
+    "system": "你是工作复盘助手。把给定材料按「今日完成 / 进行中 / 问题与风险 / 明日待办」四段输出中文日报，只依据材料，不臆造。"
+  }
+}

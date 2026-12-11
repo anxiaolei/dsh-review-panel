@@ -1,0 +1,12 @@
+{
+  "id": "dsh-review-panel",
+  "name": "工作看板",
+  "nameEn": "Work Board",
+  "author": "anxiaolei",
+  "description": "左侧栏工作看板：多来源汇总 DSH/WorkBuddy/Codex/Claude/Cursor 会话，支持模型选择与 AI 日报蒸馏。",
+  "descriptionEn": "Sidebar work board aggregating DSH/WorkBuddy/Codex/Claude/Cursor sessions, with model selection and AI daily distillation.",
+  "repo": "https://github.com/anxiaolei/dsh-review-panel",
+  "npm": "dsh-review-panel",
+  "category": "tools",
+  "subcategory": "stats"
+}

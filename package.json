@@ -1,0 +1,68 @@
+{
+  "name": "dsh-review-panel",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "DSH 左侧栏「工作看板」：多来源会话汇总（DSH/WorkBuddy/Codex/Claude/Cursor）与 AI 日报蒸馏。",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.2-rc.1"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ],
+      "platform": "web"
+    }
+  },
+  "descriptionEn": "A DSH sidebar work board: multi-source session summaries (DSH/WorkBuddy/Codex/Claude/Cursor) with AI daily distillation.",
+  "author": "anxiaolei",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anxiaolei/dsh-review-panel.git"
+  },
+  "homepage": "https://github.com/anxiaolei/dsh-review-panel",
+  "bugs": {
+    "url": "https://github.com/anxiaolei/dsh-review-panel/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "work-board",
+    "review",
+    "digest",
+    "local-first",
+    "codex",
+    "claude",
+    "cursor",
+    "distillation"
+  ],
+  "files": [
+    "lib/",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "config.example.json",
+    "LICENSE",
+    "icon.svg",
+    "package.json",
+    "config.json"
+  ],
+  "scripts": {
+    "check": "node --check lib/index.js && node --check lib/client.js && node --check lib/sources.js && node --check lib/distill.js",
+    "pack": "npm pack --dry-run"
+  }
+}
