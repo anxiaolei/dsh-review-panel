@@ -58,9 +58,12 @@
     "config.example.json",
     "LICENSE",
     "icon.svg",
-    "package.json",
-    "config.json"
+    "package.json"
   ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "scripts": {
     "check": "node --check lib/index.js && node --check lib/client.js && node --check lib/sources.js && node --check lib/distill.js",
     "pack": "npm pack --dry-run"
