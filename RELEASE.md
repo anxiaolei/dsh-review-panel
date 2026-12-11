@@ -33,7 +33,11 @@ npm publish --access public
 
 ## 4. 提交插件市场清单 PR
 
-在 https://github.com/awesome-dsh-plugin/awesome-dsh-plugin 提 PR，把 `community-entry.json` 的内容加入清单（站点与 dsh-market 通常一天内自动同步）。
+在 https://github.com/awesome-dsh-plugin/awesome-dsh-plugin 提 PR，**新增一个文件**：`data/plugins/anxiaolei__dsh-review-panel.yml`（文件名必须与仓库 slug 一致）。内容见本仓库的 `market-submission.yml`，直接复制即可。不要手改 README（由脚本生成）。
+
+提交前确认：仓库已创建满 1 天、`package.json` 含 `dsh.bundle` 与根目录 `cordis.patch.yml`（本仓库都已满足），并给仓库加上 `dsh-plugin` topic。
+
+类别可用值之一：`tools`（本插件用这个）。合并后站点与 dsh-market 通常一天内自动同步，之后可在 DSH 插件市场搜「dsh-review-panel」安装。
 
 ## 5. 验证
 
