@@ -1,5 +1,6 @@
 url: https://github.com/anxiaolei/dsh-review-panel
 name: anxiaolei/dsh-review-panel
+icon: https://raw.githubusercontent.com/anxiaolei/dsh-review-panel/main/assets/icon-180.png
 category: tools
 description:
   en: 'Sidebar work board aggregating DSH, WorkBuddy, Codex, Claude and Cursor sessions with dynamic categories and AI daily distillation.'
