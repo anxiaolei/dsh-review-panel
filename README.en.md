@@ -40,17 +40,19 @@ dsh plugin --profile web add dsh-review-panel
 
 Or in the DSH GUI: **Plugins → Add plugin → package name / local directory → Install → Enable**. Restart DSH once for the host side to load.
 
-## Configuration
+Install from GitHub (to share with others): `git clone https://github.com/anxiaolei/dsh-review-panel.git`, then choose that folder via **Add plugin → Local directory** in the DSH GUI. Configure sources in the settings panel after installing — no file editing needed.
 
-Copy the sanitized template [`config.example.json`](./config.example.json) to `config.json` and adjust paths:
+**Everything is configured in the UI — no manual file editing required.**
 
-```sh
-cp config.example.json config.json
-```
+Open the Work Board and click the **⚙ Settings** button (top right) to:
 
-- `sources[].enabled: false` disables a source; the settings checkbox writes this file directly.
-- The DSH source's `roots[0]` is the session home (containing `sessions/`); changes require a DSH restart.
-- Prefer picking `provider` / `model` / `reasoningEffort` in the settings panel over editing by hand.
+- enable / disable each source;
+- click **+ Add source** to add any directory — switching the type auto-fills a sensible name and default path (still editable);
+- change source directories (for the DSH row, the directory is the session home; changes require a DSH restart);
+- enable daily distillation and set the time and output directory;
+- pick a model and reasoning effort under **Default distillation model**, click **Distill today**, and review results under **Distillation history**.
+
+Changes take effect immediately. `config.json` is simply where the UI persists these settings — it is written automatically and should **not** be edited by hand (the UI will overwrite it). `config.example.json` is only a format reference; copying it is unnecessary for normal use.
 
 ### Environment overrides
 

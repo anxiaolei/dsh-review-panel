@@ -40,39 +40,19 @@ dsh plugin --profile web add dsh-review-panel
 
 或在 DSH GUI：**插件 → 添加插件 → 输入包名 / 本地目录 → 安装 → 启用**。首次加载需要重启 DSH（host 半区）；之后仅 client 改动刷新页面即可。
 
-## 配置
+从 GitHub 安装（分享给别人）：先 `git clone https://github.com/anxiaolei/dsh-review-panel.git`，再在 DSH GUI 里用「本地目录」选中该文件夹安装即可。装好后打开设置面板配置来源，无需编辑任何文件。
 
-插件目录里的 `config.json` 是运行时配置。仓库提供脱敏模板 [`config.example.json`](./config.example.json)，复制后按本机路径修改：
+**所有配置都在面板里完成，不需要手动编辑任何文件。**
 
-```sh
-cp config.example.json config.json
-```
+打开工作看板，点右上角「⚙ 设置」，即可：
 
-结构：
+- 勾选 / 取消各个来源；
+- 「＋ 新增来源」添加任意目录；切换类型时会自动填入该类型的默认名称和路径，也可以自己改；
+- 修改 DSH、WorkBuddy、Codex 等来源的目录（DSH 行的目录就是会话根目录，改后需重启 DSH）；
+- 勾选「启用每日定时蒸馏」，设置时间和输出目录；
+- 在「默认蒸馏模型」里选择对话中可用的模型和推理强度，点「立即蒸馏今日」生成日报，并在「蒸馏记录」里回看。
 
-```json
-{
-  "sources": [
-    { "id": "dsh", "type": "dsh", "enabled": true, "label": "DSH", "roots": ["C:\\Users\\you\\.dsh"] },
-    { "id": "codex", "type": "codex", "enabled": true, "label": "Codex (ChatGPT)", "roots": ["C:\\Users\\you\\.codex\\sessions"] }
-  ],
-  "distill": {
-    "enabled": true,
-    "hour": 22,
-    "minute": 0,
-    "provider": "workbuddy",
-    "model": "your-model",
-    "reasoningEffort": "high",
-    "outputDir": "D:\\My-Daily-Review",
-    "maxCharsPerDay": 24000,
-    "system": "你是工作复盘助手……"
-  }
-}
-```
-
-- `sources[].enabled: false` 关闭该来源；设置面板里的勾选框即时写回这里。
-- DSH 来源的 `roots[0]` 就是会话根目录（其下为 `sessions/`），改后需重启 DSH。
-- `distill.provider` / `distill.model` / `distill.reasoningEffort` 建议直接在设置面板里选，避免手填不存在的值。
+保存后看板会立即刷新。插件目录里的 `config.json` 只是这些设置的落盘结果，由界面自动写入，**不要手动改**（界面操作会覆盖）。仓库里的 `config.example.json` 仅作为格式参考，普通使用无需复制。
 
 ### 环境变量（可选覆盖）
 
