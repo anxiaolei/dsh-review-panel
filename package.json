@@ -1,6 +1,6 @@
 {
   "name": "dsh-review-panel",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "type": "module",
   "description": "DSH 左侧栏「工作看板」：多来源会话汇总（DSH/WorkBuddy/Codex/Claude/Cursor）与 AI 日报蒸馏。",
   "main": "./lib/index.js",
